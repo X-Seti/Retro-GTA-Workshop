@@ -1,4 +1,4 @@
-#this belongs in apps/gui/gui_layout.py - Version: 51
+#this belongs in apps/gui/gui_layout.py - Version: 60
 # X-Seti - February04 2026 - Img Factory 1.6 - GUI Layout Module
 
 import os
@@ -28,14 +28,14 @@ from apps.methods.imgfactory_svg_icons import (
     get_save_icon, get_export_icon, get_import_icon, get_remove_icon,
     get_edit_icon, get_view_icon, get_search_icon, get_settings_icon,
     get_rebuild_icon, get_rebuild_all_icon, get_merge_icon, get_split_icon, get_convert_icon,
-    get_import_via_icon, get_export_via_icon, get_dump_icon,
+    get_import_via_icon, get_export_via_icon, get_dump_icon, get_reload_icon, get_rename_icon,
     get_remove_via_icon, get_select_all_icon, get_select_inverse_icon,
     get_sort_icon, get_pin_icon, get_col_workshop_icon, get_txd_workshop_icon,
     get_hybrid_load_icon, get_scan_folder_icon,
     get_recent_scans_icon, get_tba_icon, get_dff_edit_icon,
     get_dat_browser_icon, get_ide_editor_icon,
     get_radar_workshop_icon, get_water_workshop_icon,
-    get_dp5_panel_icon, get_ipl_editor_icon, get_paths_map_icon,
+    get_dp5_panel_icon, get_data_workshop_icon, get_paths_map_icon,
     get_weather_icon,
     get_timecyc_workshop_icon, get_hex_workshop_icon,
     get_vehicle_icon, get_handling_icon, get_carcols_icon, get_peds_icon, get_ipf_anim_icon,
@@ -55,9 +55,9 @@ def _col_app_icon(size=16, color=None): #vers 1
     return SVGIconFactory.col_workshop_icon(size)
 
 
-def _model_app_icon(size=16, color=None): #vers 1
+def _model_app_icon(size=16, color=None): #vers 2
     """Model Workshop app icon (taskbar)."""
-    return SVGIconFactory.mesh_icon(size, '#4a9fd4')
+    return SVGIconFactory.model_workshop_icon(size, '#4a9fd4')
 from typing import Optional, Dict, Any, List, Callable
 from dataclasses import dataclass, field
 from apps.components.Img_Creator.img_creator import NewIMGDialog, IMGCreationThread
@@ -417,7 +417,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
         self.method_mappings = self._create_method_mappings()
 
 
-    def _create_method_mappings(self): #vers 7
+    def _create_method_mappings(self): #vers 9
         """Create centralized method mappings for all buttons"""
         method_mappings = {
             # Nav Operations - Keep hidden unless custom theme requires these 3 buttons.
@@ -485,7 +485,6 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             'edit_txd_file': lambda: edit_txd_file(self.main_window),
             'edit_dff_file': lambda: edit_dff_file(self.main_window),
             'edit_ipf_file': lambda: getattr(self.main_window, 'open_ped_workshop_docked', lambda: None)(),   # IFP: Ped Workshop
-            'edit_ide_file': lambda: getattr(self.main_window, 'open_ide_editor_docked', lambda: getattr(self.main_window, 'open_ide_editor', lambda: None)())(),
             'edit_ipl_file': lambda: self._open_ipl_workshop(),
             'edit_handling': lambda: getattr(self.main_window, 'open_handling_editor', lambda: None)(),
             'edit_carcols':  lambda: getattr(self.main_window, 'open_carcols_editor', lambda: None)(),
@@ -493,7 +492,8 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             'edit_hex':      lambda: getattr(self.main_window, 'open_hex_workshop_docked', lambda: None)(),
             'edit_dat_file': lambda: self._open_dat_browser(),
             'edit_zones_cull': lambda: self._log_missing_method('edit_zones_cull'),
-            'edit_weap_file': lambda: self._log_missing_method('edit_weap_file'),
+            'edit_weap_file': lambda: getattr(self.main_window, 'open_weapon_workshop_docked', lambda: None)(),
+            'edit_cutscenes': lambda: getattr(self.main_window, 'open_cutscene_workshop_docked', lambda: None)(),
             'edit_vehi_file': lambda: self._open_vehicle_workshop(),
             'edit_peds_file': lambda: getattr(self.main_window, 'open_ped_workshop_docked', lambda: None)(),
             'edit_radar_map': lambda: getattr(self.main_window, 'open_radar_map', lambda: None)(),
@@ -520,10 +520,10 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             print(f"Method '{method_name}' not yet implemented")
 
 
-    def _open_ipl_workshop(self): #vers 1
-        """Open IPL Workshop docked — with optional pre-loaded file from dir tree."""
+    def _open_ipl_workshop(self): #vers 2
+        """Open Data Workshop docked — with optional pre-loaded file from dir tree."""
         try:
-            from apps.components.Ipl_Editor.ipl_workshop import open_ipl_workshop
+            from apps.components.Data_Workshop.data_workshop import open_data_workshop
             # Check if a .ipl is selected in the dir tree
             fp = None
             try:
@@ -532,7 +532,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
                     fp = candidate
             except Exception:
                 pass
-            open_ipl_workshop(self.main_window, file_path=fp)
+            open_data_workshop(self.main_window, file_path=fp)
         except Exception as e:
             self._log_missing_method('edit_ipl_file')
 
@@ -729,7 +729,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
         ]
 
 
-    def _get_entry_buttons_data(self): #vers 3
+    def _get_entry_buttons_data(self): #vers 4
         """Get Entry buttons data with theme colors"""
         colors = self._get_button_theme_template()
         return [
@@ -742,7 +742,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             #("Quick Exp", "quick_export", "document-send", colors['export_action'], "quick_export_selected"),
             ("Remove", "remove", "edit-delete", colors['remove_action'], "remove_selected"),
             ("Remove via", "remove_via", "document-remvia", colors['remove_action'], "remove_via_entries"),
-            ("Extract", "extract", "document-export", colors['export_action'], "extract_textures"),
+            ("Extract", "extract", "extract", colors['export_action'], "extract_textures"),
             ("Rename", "rename", "edit-rename", colors['edit_action'], "rename_selected"),
             ("Select All", "select_all", "edit-select-all", colors['select_action'], "select_all_entries"),
             ("Inverse", "sel_inverse", "edit-select", colors['select_action'], "select_inverse"),
@@ -758,10 +758,9 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
         colors = self._get_button_theme_template()
         return [b for b in self._options_buttons_all(colors) if option_available(b[4])]
 
-    def _options_buttons_all(self, colors): #vers 1
+    def _options_buttons_all(self, colors): #vers 4
         """Every Editing Options button (label, attr, icon, colour, method)."""
         return [
-            ("Dir Tree",   "dir_tree",   "dir-tree",   colors['editor_data'],    "toggle_dir_tree"), #Dir_tree
             ("Dat Browser","dat_edit",   "dat-edit",   colors['editor_data'],    "edit_dat_file"), #dat_browser
             ("Hex",        "hex_edit",   "hex-edit",   colors['editor_data'],    "edit_hex"),
 
@@ -773,7 +772,6 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             ("Waterpro",   "water_edit", "water-edit", colors['editor_data'],    "edit_waterpro"),
             ("Paint",      "paint_edit", "paint-edit", colors['editor_txd'],     "open_dp5_workshop_docked"),
 
-            ("IDE Edit",   "ide_edit",   "ide-edit",   colors['editor_data'],    "edit_ide_file"),
             ("IPL Edit",   "ipl_edit",   "ipl-edit",   colors['editor_data'],    "edit_ipl_file"),
             ("Objects",    "ojs_breakble","ojs-breakble",colors['editor_data'],  "edit_objects"),
 
@@ -792,6 +790,8 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             ("SCM code",   "scm_code",   "scm-code",   colors['editor_script'],  "editscm"),
             ("GXT font",   "gxt_font",   "gxt-font",   colors['editor_script'],  "editgxt"),
             ("Menu Edit",  "menu_font",  "menu-font",  colors['editor_script'],  "editmenu"),
+
+            ("Cutscenes",  "cuts_edit",  "cuts-edit",  colors['editor_script'],  "edit_cutscenes"),
         ]
 
 
@@ -1575,13 +1575,13 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             return color
 
 
-    def _get_svg_icon(self, icon_name: str, is_dark_theme: bool = False, bg_color: str = None) -> QIcon: #vers 6
+    def _get_svg_icon(self, icon_name: str, is_dark_theme: bool = False, bg_color: str = None) -> QIcon: #vers 10
         """Get SVG icon based on icon name identifier"""
         icon_map = {
             # IMG file actions
             "new": get_add_icon,            "document-new": get_add_icon,
             "open": get_open_icon,          "document-open": get_open_icon,
-            "reload": get_refresh_icon,     "document-reload": get_refresh_icon,
+            "reload": get_reload_icon,      "document-reload": get_reload_icon,
             "view-refresh": get_refresh_icon, "document-send": get_export_icon,
             "rebuild": get_rebuild_icon,    "view-rebuild": get_rebuild_icon,
             "rebuild-all": get_rebuild_all_icon,
@@ -1603,7 +1603,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             "remove": get_remove_icon,      "edit-delete": get_remove_icon,
             "remove_via": get_remove_via_icon, "document-remvia": get_remove_via_icon,
             "extract": get_extract_icon,
-            "rename": get_edit_icon,        "edit-rename": get_edit_icon,
+            "rename": get_rename_icon,      "edit-rename": get_rename_icon,
             "select_all": get_select_all_icon, "edit-select-all": get_select_all_icon,
             "sel_inverse": get_select_inverse_icon, "edit-select": get_select_inverse_icon,
             "sort": get_sort_icon,          "view-sort": get_sort_icon,
@@ -1613,37 +1613,37 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
             # Workshops: their own app (window) icons
             "col-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.col_workshop_icon(size),
             "txd-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.txd_workshop_icon(size),
-            "paint-edit": lambda size=24, color=None, bg_color=None: get_dp5_workshop_icon(size),
+            "paint-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.dp5_app_icon(size),
             "hybrid-load": get_hybrid_load_icon,
             "scan-folder": get_scan_folder_icon,
             "recent-scans": get_recent_scans_icon,
             "tba": get_tba_icon,
             "dat-browser": get_dat_browser_icon,
-            "ide-editor": get_ide_editor_icon,
+            "ide-editor": lambda size=24, color=None, bg_color=None: SVGIconFactory.ide_app_icon(size),
 
             # Editor buttons (same icons as the Intro tiles)
-            "dff-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.mesh_icon(size, '#4a9fd4'),
-            "ipf-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.ped_app_icon(size),
-            "ide-edit": get_ide_editor_icon,
-            "ipl-edit": lambda size=24, color=None, bg_color=None: get_ipl_editor_icon(size),
-            "dat-edit": get_dat_browser_icon,
-            "dir-tree": lambda size=24, color=None, bg_color=None: get_tree_icon(size, color),
+            "dff-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.model_app_icon(size),
+            "ipf-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.ifp_app_icon(size),
+            "ipl-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.data_app_icon(size),
+            "dat-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.dat_app_icon(size),
+            "dir-tree": lambda size=24, color=None, bg_color=None: SVGIconFactory.tree_app_icon(size),
             "water-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.water_workshop_icon(size),
-            "zones-cull": lambda size=24, color=None, bg_color=None: get_cull_zone_icon(size, color),
-            "weap-edit": get_weapons_icon,
+            "zones-cull": lambda size=24, color=None, bg_color=None: SVGIconFactory.cull_app_icon(size),
+            "weap-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.weapon_app_icon(size),
+            "cuts-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.cutscene_app_icon(size),
             "vehi-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.vehicle_app_icon(size),
             "peds-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.ped_app_icon(size),
-            "carcols": get_carcols_icon,
-            "radar-map": lambda size=24, color=None, bg_color=None: SVGIconFactory.radar_workshop_icon(size),
+            "carcols": lambda size=24, color=None, bg_color=None: SVGIconFactory.carcols_app_icon(size),
+            "radar-map": lambda size=24, color=None, bg_color=None: SVGIconFactory.radar_app_icon(size),
             "paths-map": lambda size=24, color=None, bg_color=None: SVGIconFactory.path_app_icon(size),
             "timecyc": lambda size=24, color=None, bg_color=None: SVGIconFactory.timecyc_app_icon(size),
             "hex-edit": lambda size=24, color=None, bg_color=None: SVGIconFactory.hex_app_icon(size),
-            "weather": get_weather_icon,
+            "weather": lambda size=24, color=None, bg_color=None: SVGIconFactory.weather_app_icon(size),
             "handling": lambda size=24, color=None, bg_color=None: SVGIconFactory.handling_app_icon(size),
             "ojs-breakble": lambda size=24, color=None, bg_color=None: SVGIconFactory.breakable_app_icon(size),
             "scm-code": lambda size=24, color=None, bg_color=None: SVGIconFactory.scm_app_icon(size),
-            "gxt-font": get_gxt_icon,
-            "menu-font": get_menu_edit_icon,
+            "gxt-font": lambda size=24, color=None, bg_color=None: SVGIconFactory.gxt_app_icon(size),
+            "menu-font": lambda size=24, color=None, bg_color=None: SVGIconFactory.menu_app_icon(size),
         }
 
         fn = icon_map.get(icon_name, get_tba_icon)
@@ -2384,64 +2384,10 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
 
 
 
-    def _switch_to_directory_tree(self): #vers 14
-        """Cycle tree visibility: hidden → split → tree-full → hidden"""
-        try:
-            mw = self.main_window
-            splitter = getattr(self, 'content_splitter', None)
-
-            # First time setup
-            if not hasattr(mw, '_dirtree_setup_complete') or not mw._dirtree_setup_complete:
-                if not hasattr(mw, 'game_root') or not mw.game_root:
-                    from PyQt6.QtWidgets import QMessageBox
-                    reply = QMessageBox.question(
-                        mw, "No Project Configured",
-                        "No project is currently configured.\n\nOpen Project Manager?",
-                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-                    )
-                    if reply == QMessageBox.StandardButton.Yes:
-                        from apps.components.Project_Manager.project_manager import show_project_manager_dialog
-                        show_project_manager_dialog(mw)
-                    return
-                if not hasattr(mw, 'directory_tree'):
-                    from apps.components.File_Editor.directory_tree_browser import integrate_directory_tree_browser
-                    if not integrate_directory_tree_browser(mw):
-                        mw.log_message("Failed to load Directory Tree")
-                        return
-                if splitter:
-                    splitter.addWidget(mw.directory_tree)
-                if hasattr(mw.directory_tree, 'browse_directory'):
-                    mw.directory_tree.browse_directory(mw.game_root)
-                mw._dirtree_setup_complete = True
-                mw._dirtree_state = 0  # will advance below
-
-            if not splitter or splitter.count() < 2:
-                return
-
-            total = sum(splitter.sizes()) or 10000
-            # Cycle: 0=hidden → 1=split → 2=tree-full → 0=hidden
-            state = (getattr(mw, '_dirtree_state', 0) + 1) % 3
-            mw._dirtree_state = state
-
-            tab_widget = getattr(mw, 'main_tab_widget', None)
-
-            if state == 0:  # hidden - files full
-                if tab_widget: tab_widget.show()
-                splitter.setSizes([total, 0])
-                mw.log_message("→ Files only")
-            elif state == 1:  # split
-                if tab_widget: tab_widget.show()
-                splitter.setSizes([total // 2, total // 2])
-                mw.log_message("→ Split view")
-            elif state == 2:  # tree full
-                if tab_widget: tab_widget.show()  # keep tabs visible
-                splitter.setSizes([0, total])
-                mw.log_message("→ Tree full")
-
-        except Exception as e:
-            self.main_window.log_message(f"Dir tree error: {str(e)}")
-            import traceback
-            traceback.print_exc()
+    def _switch_to_directory_tree(self): #vers 15
+        """Open the DAT Browser in its Dir list display order."""
+        from apps.gui.gui_layout_custom import _show_dir_tree
+        _show_dir_tree(self.main_window)
 
 
     def _ensure_tab_0_for_directory_tree(self): #vers 1
@@ -3712,7 +3658,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
                 # Add pin icon, colour row, set is_pinned, save to .pin file
                 from PyQt6.QtGui import QBrush
                 from apps.core.undo_system import get_pin_row_colours, set_entry_date
-                pin_icon = "📌"
+                pin_icon = "[pin]"
                 pin_colour, pin_fg = get_pin_row_colours(self.main_window)
                 pinned_count = 0
 
@@ -3813,7 +3759,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
 
                 # Remove pin icon, restore normal colours, clear is_pinned, update .pin file
                 from PyQt6.QtGui import QBrush
-                pin_icon = "📌"
+                pin_icon = "[pin]"
                 unpinned_count = 0
 
                 file_object = getattr(self.main_window, 'current_img', None)
@@ -3909,7 +3855,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
                     entry_map[getattr(entry, 'name', '')] = entry
 
             from apps.core.undo_system import get_pin_row_colours
-            pin_icon = "📌"
+            pin_icon = "[pin]"
             pin_colour, pin_fg = get_pin_row_colours(self.main_window)
             pins_applied = 0
 
@@ -4260,7 +4206,7 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
 
             #    IDE Editor                                                
             if file_ext == '.ide':
-                ide_action = menu.addAction("Open in IDE Editor")
+                ide_action = menu.addAction("Open in Data Workshop")
                 ide_action.triggered.connect(lambda: self._open_file_in_ide_editor(file_path))
                 menu.addSeparator()
 
@@ -4433,16 +4379,16 @@ class IMGFactoryGUILayout(ButtonGroupsMixin, DockPanelsMixin):
         except Exception as e:
             self.main_window.log_message(f"Text Editor error: {str(e)}")
 
-    def _open_file_in_ide_editor(self, file_path: str): #vers 1
-        """Open an .ide file in the structured IDE Editor."""
+    def _open_file_in_ide_editor(self, file_path: str): #vers 2
+        """Open an .ide file in the Data Workshop's IDE tab."""
         try:
-            from apps.components.Ide_Editor.ide_editor import open_ide_editor
-            editor = open_ide_editor(self.main_window)
+            from apps.components.Data_Workshop.data_workshop import open_data_workshop
+            editor = open_data_workshop(self.main_window, ide=True)
             editor.load_ide_file(file_path)
             self.main_window.log_message(
-                f"IDE Editor opened: {os.path.basename(file_path)}")
+                f"Data Workshop opened: {os.path.basename(file_path)}")
         except Exception as e:
-            self.main_window.log_message(f"IDE Editor error: {str(e)}")
+            self.main_window.log_message(f"Data Workshop error: {str(e)}")
 
     def update_col_menu_for_selection(self, file_path=None): #vers 1
         """Enable/disable COL menu workshop action based on selected file"""

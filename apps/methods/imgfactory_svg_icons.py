@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/methods/imgfactory_svg_icons.py - Version: 88
+#this belongs in apps/methods/imgfactory_svg_icons.py - Version: 120
 # X-Seti - December17 2025 - Img Factory - Standardized SVG Icons
 
 """
@@ -12,6 +12,8 @@ from PyQt6.QtGui import QPixmap, QPainter, QIcon, QColor
 from PyQt6.QtCore import Qt
 
 ##Methods list -
+# _create_icon
+# _file_io_svg
 # add_icon
 # add_surface_icon
 # alpha_circle_icon
@@ -19,9 +21,12 @@ from PyQt6.QtCore import Qt
 # arrow_left_icon
 # arrow_right_icon
 # arrow_up_icon
+# ai_app_icon
+# ai_circle_icon
 # asset_app_icon
 # attach_dff_icon
 # backface_icon
+# backup_now_icon
 # batch_convert_icon
 # bg_black_icon
 # bg_white_icon
@@ -29,32 +34,56 @@ from PyQt6.QtCore import Qt
 # box_icon
 # box_to_mesh_icon
 # breakable_app_icon
+# browser_app_icon
 # brush_freehand_icon
 # bug_report_icon
 # build_from_dff_icon
+# build_img_icon
+# build_iso_icon
 # bumpmap_ext_icon
 # bumpmap_icon
 # bumpmap_imp_icon
+# burn_disc_icon
+# burn_image_icon
 # bw_view_icon
+# cam_marker_icon
 # capture_workshop_icon
+# carcols_app_icon
+# cast_add_icon
+# cast_clear_icon
+# cast_export_icon
+# cast_game_icon
+# cast_import_icon
+# cast_remove_icon
+# cast_send_icon
+# cast_swap_icon
+# cast_write_icon
 # checkerboard_icon
 # chip_icon
 # clear_face_groups_icon
 # clear_parts_icon
 # close_icon
+# col_export_icon
+# col_import_icon
 # col_workshop_icon
 # color_picker_icon
 # colour_to_alpha_icon
 # colour_view_icon
+# compact_list_icon
 # compress_icon
 # controller_icon
 # convert_icon
 # copy_icon
 # copy_lod_icon
 # create_face_icon
-# _create_icon
 # create_shadow_icon
 # create_texture_icon
+# cull_app_icon
+# cutscene_app_icon
+# cutscene_line_icon
+# dat_app_icon
+# data_app_icon
+# dp5_app_icon
 # database_icon
 # delay_timer_icon
 # delete_face_icon
@@ -64,11 +93,38 @@ from PyQt6.QtCore import Qt
 # delete_vertex_icon
 # desktop_capture_icon
 # detach_faces_icon
+# dff_export_icon
+# dff_import_icon
+# disc_catalog_icon
+# drive_app_icon
+# drive_check_icon
+# dscan_backup_icon
+# dscan_catalog_icon
+# dscan_changes_icon
+# dscan_discs_icon
+# dscan_drives_icon
+# dscan_dups_icon
+# dscan_errors_icon
+# dscan_export_icon
+# dscan_find_icon
+# dscan_mark_icon
+# dscan_pack_icon
+# dscan_plan_icon
+# dscan_reclassify_icon
+# dscan_report_icon
+# dscan_smart_icon
+# dscan_space_icon
+# dscan_undo_icon
+# dscan_verify_icon
 # duplicate_check_icon
 # duplicate_surface_icon
 # edit_icon
+# eject_drive_icon
+# error_watch_icon
 # export_cst_icon
+# export_csv_icon
 # export_icon
+# ext_file_icon
 # face_groups_icon
 # faces_connected_icon
 # faces_extrude_icon
@@ -81,26 +137,46 @@ from PyQt6.QtCore import Qt
 # format_convert_icon
 # frame_next_icon
 # frame_prev_icon
+# game_view_icon
 # generate_alpha_icon
 # generate_mipmaps_icon
 # gizmo_axes_icon
 # globe_icon
 # guide_layer_icon
+# gxt_app_icon
 # handling_app_icon
+# hard_link_icon
 # hex_app_icon
+# hex_bookmark_icon
+# hex_copy_text_icon
+# hex_goto_icon
+# hex_hash_icon
+# hex_insert_bytes_icon
+# hex_insert_mode_icon
+# hex_offset_base_icon
+# hex_save_as_icon
+# hex_save_copy_icon
+# hex_select_all_icon
 # hide_faces_icon
+# ide_app_icon
+# ifp_app_icon
 # import_exchange_icon
 # import_icon
 # in_place_icon
 # info_icon
 # invert_alpha_icon
 # isolated_verts_icon
+# keep_folder_icon
+# keep_newest_icon
+# keep_oldest_icon
+# keep_shortest_icon
 # key_all_icon
 # key_delete_icon
 # key_next_icon
 # key_prev_icon
 # key_set_icon
 # launch_icon
+# legal_icon
 # light_view_icon
 # lighting_icon
 # loop_icon
@@ -109,23 +185,28 @@ from PyQt6.QtCore import Qt
 # map_app_icon
 # maximize_icon
 # mel_app_icon
+# menu_app_icon
 # merge_files_icon
 # mesh_from_shadow_icon
 # mesh_icon
 # minimize_icon
 # mirror_icon
+# move_extra_icon
+# onion_skin_icon
 # open_icon
 # optimum_bounds_icon
 # package_icon
 # paint_icon
 # paint_texture_icon
 # paste_icon
+# model_app_icon
 # path_app_icon
 # pause_icon
 # ped_app_icon
-# onion_skin_icon
 # ped_view_icon
 # play_icon
+# png_export_icon
+# png_import_icon
 # prim_select_icon
 # properties_icon
 # record_icon
@@ -138,10 +219,18 @@ from PyQt6.QtCore import Qt
 # reset_icon
 # rotate_ccw_icon
 # rotate_cw_icon
+# rw_append_icon
+# rw_game_convert_icon
+# rw_section_size_icon
+# rw_texture_list_icon
+# rw_userdata_frame_icon
+# rw_version_icon
+# save_all_icon
 # save_icon
 # save_selection_icon
-# save_all_icon
 # saveas_icon
+# scan_drive_icon
+# radar_app_icon
 # scm_app_icon
 # screenshot_icon
 # search_icon
@@ -150,13 +239,18 @@ from PyQt6.QtCore import Qt
 # select_none_icon
 # selection_lock_icon
 # settings_icon
+# share_blocks_icon
 # show_backfaces_icon
 # show_face_groups_icon
 # show_vertices_icon
+# skip_start_icon
+# smart_health_icon
+# smart_history_icon
 # sphere_icon
 # sphere_to_mesh_icon
 # split_faces_icon
 # stop_icon
+# surface_scan_icon
 # surfaces_from_dff_icon
 # svg_edit_icon
 # swap_arrows_icon
@@ -167,22 +261,33 @@ from PyQt6.QtCore import Qt
 # texture_export_icon
 # texture_import_icon
 # texture_properties_icon
+# tc_app_icon
 # timecyc_app_icon
 # trash_icon
+# tree_app_icon
 # triad_icon
+# txd_export_icon
+# txd_import_icon
 # txd_workshop_icon
+# txd_xbox_icon
 # uncompress_icon
 # undo_icon
+# undo_move_icon
 # unhide_faces_icon
 # uv_map_icon
 # vc_to_sa_icon
 # vehicle_app_icon
+# viewer_app_icon
+# verify_disc_icon
 # vertex_position_icon
 # video_device_icon
 # view_icon
 # view_reset_icon
 # volume_down_icon
 # volume_up_icon
+# weapon_app_icon
+# weapon_line_icon
+# weather_app_icon
 # window_capture_icon
 # zoom_in_icon
 # zoom_out_icon
@@ -367,6 +472,79 @@ class SVGIconFactory: #vers 8
         """Previous frame - step line with reverse bar"""
         svg_data = '''<svg viewBox="0 0 24 24">
             <path d="M18 5 L9 12 L18 19 Z" fill="currentColor"/><rect x="5.5" y="5" width="2.5" height="14" fill="currentColor"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def _file_io_svg(letters: str, export: bool) -> str: #vers 1
+        """File type letters over a tray; blue arrow out (export) or red arrow in (import)."""
+        arrow = ('<path d="M12 22v-8M8.5 17.5L12 14l3.5 3.5" stroke="#3B8FE0"' if export else
+                 '<path d="M12 14v8M8.5 18.5L12 22l3.5-3.5" stroke="#E04848"')
+        return f'''<svg viewBox="0 0 24 24">
+            <text x="12" y="10" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+                  font-size="8.5" font-weight="bold" fill="currentColor">{letters}</text>
+            <path d="M3 15v5a1.5 1.5 0 001.5 1.5h15A1.5 1.5 0 0021 20v-5" stroke="currentColor" stroke-width="1.8"
+                  fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            {arrow} stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+
+    @staticmethod
+    def dff_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """DFF export: letters over a blue arrow out"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("DFF", True), size, color)
+
+    @staticmethod
+    def dff_import_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """DFF import: letters over a red arrow in"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("DFF", False), size, color)
+
+    @staticmethod
+    def txd_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """TXD export: letters over a blue arrow out"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("TXD", True), size, color)
+
+    @staticmethod
+    def txd_import_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """TXD import: letters over a red arrow in"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("TXD", False), size, color)
+
+    @staticmethod
+    def col_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """COL export: letters over a blue arrow out"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("COL", True), size, color)
+
+    @staticmethod
+    def col_import_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """COL import: letters over a red arrow in"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("COL", False), size, color)
+
+    @staticmethod
+    def png_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """PNG export: letters over a blue arrow out"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("PNG", True), size, color)
+
+    @staticmethod
+    def png_import_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """PNG import: letters over a red arrow in"""
+        return SVGIconFactory._create_icon(SVGIconFactory._file_io_svg("PNG", False), size, color)
+
+    @staticmethod
+    def game_view_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Game view - 4:3 screen with side bars and a camera"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="1.5" y="4" width="21" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M1.5 5.5v12M22.5 5.5v12" stroke="currentColor" stroke-width="4"/>
+            <rect x="7" y="9" width="7" height="5.5" rx="1" fill="currentColor"/>
+            <path d="M14 11l3.5-2v6.5L14 13.5z" fill="currentColor"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def skip_start_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Back to start - bar with two reverse triangles"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3.5" y="5" width="2.5" height="14" fill="currentColor"/>
+            <path d="M13 5L6.5 12L13 19ZM20.5 5L14 12L20.5 19Z" fill="currentColor"/>
         </svg>'''
         return SVGIconFactory._create_icon(svg_data, size, color)
 
@@ -616,6 +794,666 @@ class SVGIconFactory: #vers 8
     
 
     @staticmethod
+    def legal_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Legal page: balance scales"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="12" cy="3.5" r="1.2" fill="currentColor"/>
+            <path d="M12 4.5v15M4 6.5h16M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M5 6.5L2.5 13M5 6.5L7.5 13M19 6.5L16.5 13M19 6.5L21.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M2 13h6a3 3 0 0 1-6 0zM16 13h6a3 3 0 0 1-6 0z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_copy_text_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Copy as text: two pages, front one with a T"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="8" y="7" width="13" height="14" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M11 11h7M14.5 11v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_select_all_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Select all: dashed frame round filled rows"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="1.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+            <path d="M7 8h10M7 12h10M7 16h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_goto_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Go to offset: arrow into a marked row"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2 12h11M9 8l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M17 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 7v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_bookmark_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Bookmark: ribbon tag"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M6 3h12v18l-6-4.5L6 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <path d="M12 7v5M9.5 9.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_insert_mode_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Insert mode: text cursor between two bytes"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="1.5" y="8" width="7" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="15.5" y="8" width="7" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M12 4v16M9.5 4h5M9.5 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_insert_bytes_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Insert N bytes: byte row with a plus"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="13" width="6" height="7" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="9" y="13" width="6" height="7" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="16" y="13" width="6" height="7" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M12 2v8M8 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_offset_base_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Offsets decimal / hex: 0x over 10"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <ellipse cx="6" cy="7" rx="3" ry="4.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M12 4l6 6M18 4l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 15.5l2-1.5v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="15" cy="18" rx="3" ry="4" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_hash_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Hashes: number sign"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M9 3L7 21M17 3l-2 18M4 8.5h17M3 15.5h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_section_size_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """RW section sizes: ruler"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="8" width="20" height="8" rx="1" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M6 8v4M10 8v3M14 8v4M18 8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_version_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """RW version: tag with a V"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 4h10l8 8-8 8H3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <path d="M6 9l2.5 6L11 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_append_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """RW append sections: stacked blocks with a plus"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="13" height="5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="2" y="10" width="13" height="5" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="2" y="17" width="9" height="4" rx="1" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.5" fill="none"/>
+            <path d="M19 14v8M15 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_save_as_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Save As: disk with a pencil"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 4.5A1.5 1.5 0 0 1 4.5 3H14l4 4v4" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <path d="M3 4.5V19.5A1.5 1.5 0 0 0 4.5 21H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M7 3v5h6V3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M13 21l1-3.5 6.5-6.5 2.5 2.5-6.5 6.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_texture_list_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """RW texture names: checker swatch beside list lines"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M2 8.5h9M6.5 4v9" stroke="currentColor" stroke-width="1"/>
+            <rect x="2" y="4" width="4.5" height="4.5" fill="currentColor"/>
+            <rect x="6.5" y="8.5" width="4.5" height="4.5" fill="currentColor"/>
+            <path d="M14 6h8M14 10h8M3 17h19M3 21h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_game_convert_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Convert between game versions: up and down arrows beside a file"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 3h7l3 3v15H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M15 20V5M12 8l3-3 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M20 4v15M17 16l3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hex_save_copy_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Save Copy As: disk behind a second disk"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 15V4.5A1.5 1.5 0 0 1 4.5 3H12l3 3v1" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+            <path d="M9 10.5A1.5 1.5 0 0 1 10.5 9H18l3 3v7.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 9 19.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            <path d="M12 9v4h5V9M12 21v-4h6v4" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def rw_userdata_frame_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """User Data to Frame: data card arrow to a named frame"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="8" height="10" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M4 7.5h4M4 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M8 18h6M11.5 15.5L14 18l-2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M15 4h7v7h-7z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M18.5 11v7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="18.5" cy="7.5" r="1.3" fill="currentColor"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def txd_xbox_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """PC TXD to console TXD: swatch arrow to a console box"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <rect x="2" y="3" width="4" height="4" fill="currentColor"/>
+            <rect x="6" y="7" width="4" height="4" fill="currentColor"/>
+            <path d="M12 7h5M15 4.5L17.5 7 15 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="4" y="14" width="18" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M8 17.5h3M17 16.5l2 2M19 16.5l-2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cutscene_line_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cutscene Workshop: clapperboard"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2.5" y="9" width="19" height="12" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M2.5 9L20 4.2l.9 3.3L3.4 12.3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M7.5 7.6l2.2 2.9M12.6 6.2l2.2 2.9M17.5 4.9l2 2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 13.5v4.5l4-2.25z" fill="currentColor"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cam_marker_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cutscene path camera marker: blue movie camera facing right"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="8" width="13" height="9" rx="1.5" fill="#2F7FE0" stroke="#FFFFFF" stroke-width="1"/>
+            <path d="M15 11l6-3.5v10L15 14z" fill="#2F7FE0" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+            <circle cx="5.5" cy="5.5" r="2.5" fill="none" stroke="#2F7FE0" stroke-width="1.6"/>
+            <circle cx="11" cy="5.5" r="2.5" fill="none" stroke="#2F7FE0" stroke-width="1.6"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def plan_view_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Plan view: top-down grid with a camera view cone and a node path"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M5 19l14-9" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1.5 1.5"/><path d="M5 19L9 6 14 17z" fill="#2F7FE0" fill-opacity="0.35" stroke="#2F7FE0" stroke-width="1.3" stroke-linejoin="round"/><circle cx="5" cy="19" r="1.8" fill="#2F7FE0"/><path d="M15 6l3 4 2 5" stroke="#E0A030" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="15" cy="6" r="1.3" fill="#E0A030"/><circle cx="18" cy="10" r="1.3" fill="#E0A030"/><circle cx="20" cy="15" r="1.3" fill="#E0A030"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def scan_drive_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Scan drive: disk with a magnifier"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="12.5" cy="9.5" r="1" fill="currentColor"/>
+            <circle cx="17" cy="16" r="3.5" stroke="#3B8FE0" stroke-width="2" fill="none"/>
+            <path d="M19.5 18.5L22 21" stroke="#3B8FE0" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def keep_newest_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Keep newest: file with a green star"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M5 2h8l5 5v13a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M11 10l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#3CB371"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def keep_oldest_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Keep oldest: file with an amber clock"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M5 2h8l5 5v13a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <circle cx="11" cy="14" r="4.5" stroke="#F0A030" stroke-width="1.8" fill="none"/>
+            <path d="M11 11.5V14l1.8 1.3" stroke="#F0A030" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def keep_shortest_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Keep shortest path: short and long bars"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 7h6M3 12h12M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="2.5" fill="#3CB371"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def keep_folder_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Keep from a chosen folder: folder with a tick"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2 6a1 1 0 011-1h6l2 2h10a1 1 0 011 1v11a1 1 0 01-1 1H3a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M8 13.5l3 3 5-5.5" stroke="#3CB371" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def move_extra_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Move extra copies: file going into a red bin"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M4 9h12l-1 12H5z" stroke="#E04848" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M3 9h14M8 9V7h4v2" stroke="#E04848" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M18 2v7M15.5 6.5L18 9l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def share_blocks_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Share disk blocks: two files joined to one block"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="7" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <rect x="15" y="3" width="7" height="8" rx="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M5.5 11v3h13v-3M12 14v3" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <rect x="8" y="17" width="8" height="5" rx="1" fill="#3CB371"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def smart_health_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Drive health: disk with a green pulse line"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M4 12h4l2-4 3 8 2-4h5" stroke="#3CB371" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def drive_check_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Drive check: disk with an amber question mark"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="6" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="11.5" cy="15" r="1" fill="currentColor"/>
+            <path d="M16.5 8.5a2.8 2.8 0 115 1.8c-.8.9-1.9 1.3-1.9 2.7" stroke="#F0A030" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="19.6" cy="17" r="1.2" fill="#F0A030"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def eject_drive_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Unmount: eject triangle over a bar"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M12 4l8 9H4z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <rect x="4" y="16" width="16" height="3" rx="1" fill="#3B8FE0"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_drives_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Drives list: three stacked drive bays"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="5" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="3" y="10" width="18" height="5" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="3" y="17" width="18" height="4" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="18" cy="5.5" r="1" fill="#3B8FE0"/><circle cx="18" cy="12.5" r="1" fill="#3B8FE0"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_dups_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Duplicates: two overlapping pages with equals"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="11" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="10" y="7" width="11" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M13 12h5M13 15h5" stroke="#E0A030" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_errors_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Errors: red warning triangle"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M12 3l9 16H3z" stroke="#E04040" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M12 9v5" stroke="#E04040" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.1" fill="#E04040"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_find_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Find: magnifier over a file"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M4 3h8l3 3v6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M4 3v16h6" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="15" cy="15" r="4" stroke="#3B8FE0" stroke-width="1.8" fill="none"/><path d="M18 18l3.5 3.5" stroke="#3B8FE0" stroke-width="2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_mark_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Mark: folder with a flag"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 7h6l2 2h10v10H3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M13 18V3M13 3h7l-2 2.5 2 2.5h-7" stroke="#E0A030" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_pack_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Pack: box with a disc going in"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 11h18v10H3z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 11l3-4h12l3 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="5" r="3" stroke="#3B8FE0" stroke-width="1.6" fill="none"/><path d="M9 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_plan_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Plan: disc split into segments"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 3v7M12 14v7M3 12h7" stroke="#3B8FE0" stroke-width="1.6"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_reclassify_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Reclassify: tag with circular arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 4h7l4 4-7 7-4-4z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="6" cy="7" r="1" fill="currentColor"/><path d="M14 19a5 5 0 0 0 7-5M21 14l1.5 2M21 14l-2 1" stroke="#3B8FE0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_report_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Report: page with ruled lines and a tick"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14 17l1.5 1.5L19 15" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_verify_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Verify: disc with check mark"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><path d="M14 17l3 3 6-7" stroke="#3CB371" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def backup_now_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Back up: drive with up arrow to second drive"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="15" width="20" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="18" cy="18" r="1" fill="currentColor"/><path d="M12 13V3M8 7l4-4 4 4" stroke="#3CB371" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def build_img_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Build IMG: disc image file"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M5 2h10l4 4v16H5z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13" r="4.5" stroke="#3B8FE0" stroke-width="1.6" fill="none"/><circle cx="12" cy="13" r="1" fill="#3B8FE0"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def build_iso_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Build ISO: disc with ISO label"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><text x="12" y="21.5" font-size="6" text-anchor="middle" fill="#3B8FE0" font-family="sans-serif" font-weight="bold">ISO</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def burn_disc_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Burn disc: disc with flame"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="13" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="13" r="1.5" fill="currentColor"/><path d="M18 2c2 3 4 4 4 7a3.5 3.5 0 0 1-7 0c0-1.5 1-2.5 1.5-3.5.3 1 1 1.5 1.5 1.5 0-2-.5-3.5 0-5z" fill="#E0A030"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def burn_image_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Burn image: file to disc arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2 3h7l3 3v6H2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/><path d="M7 15v4h4M7 19l3-3" stroke="#E0A030" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def disc_catalog_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Disc catalogue: stacked discs with list"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <ellipse cx="9" cy="7" rx="7" ry="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 7v4c0 1.7 3.1 3 7 3s7-1.3 7-3V7M2 11v4c0 1.7 3.1 3 7 3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15 15h7M15 18h7M15 21h5" stroke="#B060D0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_backup_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command backup: folder with up arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 7h6l2 2h10v11H3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_catalog_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command catalog: disc with plus"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="12" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><path d="M19 3v6M16 6h6" stroke="#B060D0" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_changes_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command changes: plus minus delta"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M12 3l9 17H3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M9 14h6" stroke="#E04040" stroke-width="1.8"/><path d="M12 9v3M10.5 10.5h3" stroke="#3CB371" stroke-width="1.6"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_discs_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command discs: three discs in a row"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="6" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="18" cy="12" r="4.5" stroke="#B060D0" stroke-width="1.6" fill="none"/><circle cx="18" cy="12" r="1" fill="#B060D0"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command export: page with out arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M4 2h9l4 4v6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M4 2v20h9" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M13 17h9M19 14l3 3-3 3" stroke="#E0A030" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_smart_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command smart: heart beat line"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2 12h4l2-5 3 10 3-8 2 3h6" stroke="#E04040" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="2" y="3" width="20" height="18" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_space_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command space: horizontal size bars"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 5h18M3 10h12M3 15h7M3 20h4" stroke="#3B8FE0" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def dscan_undo_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Command undo: counter-clockwise arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M5 9a8 8 0 1 1 1 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M5 4v5h5" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def error_watch_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Error watch: eye with red alert dot"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="19.5" cy="5" r="2.5" fill="#E04040"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def export_csv_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """CSV export: table grid with arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="13" height="16" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 9h13M3 14h13M8 4v16" stroke="currentColor" stroke-width="1.2"/><path d="M16 12h6M19.5 9.5L22 12l-2.5 2.5" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def hard_link_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Hard link: two files joined by chain"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="3" width="8" height="11" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><rect x="14" y="10" width="8" height="11" rx="1" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 17h3a2 2 0 0 0 2-2M15 7h-3a2 2 0 0 0-2 2" stroke="#3B8FE0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def smart_history_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """SMART history: line graph with clock"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 3v18h18" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M6 16l4-5 3 3 5-7" stroke="#3B8FE0" stroke-width="1.8" fill="none" stroke-linejoin="round"/><circle cx="18" cy="17" r="3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M18 15.5V17h1.3" stroke="currentColor" stroke-width="1.3"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def undo_move_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Undo move: curved arrow out of a bin"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M6 10h12l-1 11H7z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M4 10h16" stroke="currentColor" stroke-width="1.6"/><path d="M9 6a5 5 0 0 1 8 2M9 6V2.5M9 6h3.5" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def verify_disc_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Verify disc: disc with md5 shield"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="11" r="8" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="11" r="1.5" fill="currentColor"/><path d="M18 12l4 1.5v3c0 2.5-2 4.5-4 5.5-2-1-4-3-4-5.5v-3z" stroke="#3CB371" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_add_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast add: figure with plus"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M19 8v6M16 11h6" stroke="#3CB371" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_clear_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast original: figure with undo arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 9a5 5 0 0 1 4-5M3 9V5.5M3 9h3.5" stroke="#3CB371" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_export_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast export: arrow out of figure"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="9" cy="7" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M15 12h7M19.5 9.5L22 12l-2.5 2.5" stroke="#E0A030" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_game_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast to game: figure on a gamepad"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8 12c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 15h16a2 2 0 0 1 2 2v1a3 3 0 0 1-5 2l-1-1H8l-1 1a3 3 0 0 1-5-2v-1a2 2 0 0 1 2-2z" stroke="#B060D0" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_import_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast import: arrow into figure"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="15" cy="7" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 12h7M6.5 9.5L9 12l-2.5 2.5" stroke="#3B8FE0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_remove_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast remove: figure with minus"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 20c0-3.5 2.7-6 6-6s6 2.5 6 6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M16 11h6" stroke="#E04040" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_send_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast send: figure to window arrow"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="12" y="4" width="10" height="14" rx="1.5" stroke="#3B8FE0" stroke-width="1.6" fill="none"/><circle cx="5.5" cy="8" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M1.5 17c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 6h6M13 4l2 2-2 2" stroke="#E0A030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_swap_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast swap: two figures with swap arrows"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 14c0-2.5 1.8-4 4-4s4 1.5 4 4" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="18" cy="12" r="2.5" stroke="#3B8FE0" stroke-width="1.6" fill="none"/><path d="M14 20c0-2.5 1.8-4 4-4s4 1.5 4 4" stroke="#3B8FE0" stroke-width="1.6" fill="none"/><path d="M12 4h5l-1.5-1.5M12 20H7l1.5 1.5" stroke="#E0A030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def cast_write_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Cast write: figure into IMG archive"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 13h18v8H3z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M3 13l3-3h12l3 3M9 17h6" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="4.5" r="2" stroke="#3CB371" stroke-width="1.5" fill="none"/><path d="M12 7v4M10 9.5l2 2 2-2" stroke="#3CB371" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def surface_scan_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Surface scan: platter with read head and latency bars"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <circle cx="9" cy="12" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="9" cy="12" r="1.5" fill="currentColor"/>
+            <path d="M9 12l5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M18 18v-3M20.5 18v-6M23 18v-9" stroke="#E0A030" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def drive_app_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Drive Utility Workshop: two drives with a shared copy mark"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="15" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <rect x="2" y="14" width="15" height="6" rx="1.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="13.5" cy="7" r="1" fill="currentColor"/>
+            <circle cx="13.5" cy="17" r="1" fill="currentColor"/>
+            <path d="M20 6v12M18 8l2-2 2 2M18 16l2 2 2-2" stroke="#3CB371" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def weapon_line_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Weapon Workshop: pistol side view"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2 6h19v4H10l-1 2H6l-1.5 7.5a1 1 0 0 1-1 .5H2.5a1 1 0 0 1-1-1.2L3 11 2 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+            <path d="M9 12v2.5a1 1 0 0 0 1 1h1.5M18 10v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <path d="M21 6V4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
     def minimize_icon(size: int = 20, color: str = None) -> QIcon: #vers 7
         """Minimize icon"""
         svg_data = '''<svg viewBox="0 0 24 24">
@@ -861,6 +1699,145 @@ class SVGIconFactory: #vers 8
         svg_data = '''<svg viewBox="0 0 24 24">
             <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"
                 stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def tag_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Name tag with +/- - prefix/suffix rename"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M3 10.5 L10.5 3 H19 a2 2 0 0 1 2 2 v8.5 L13.5 21 Z"
+                stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+            <circle cx="15.3" cy="8.7" r="1.6" fill="currentColor"/>
+            <path d="M4 16.5h4M6 14.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def renumber_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Renumber - small struck 4, larger 6"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <text x="4" y="17" font-size="10" font-weight="700" fill="currentColor" font-family="sans-serif">4</text>
+            <line x1="5" y1="16" x2="10" y2="9" stroke="#e53935" stroke-width="1.4" stroke-linecap="round"/>
+            <text x="10" y="17.5" font-size="16" font-weight="700" fill="currentColor" font-family="sans-serif">6</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def sort_bins_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Sort - 3 bins, colour dots falling in from above"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="3" y="2" width="4" height="19" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <rect x="10" y="2" width="4" height="19" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <rect x="17" y="2" width="4" height="19" rx="1" stroke="currentColor" stroke-width="1.3" fill="none"/>
+            <line x1="5" y1="0.5" x2="5" y2="3" stroke="#e53935" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="5" cy="7" r="2" fill="#e53935"/>
+            <line x1="12" y1="0.5" x2="12" y2="6" stroke="#43a047" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="12" cy="13" r="2" fill="#43a047"/>
+            <line x1="19" y1="0.5" x2="19" y2="4" stroke="#1e88e5" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="19" cy="9" r="2" fill="#1e88e5"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def move_xyz_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Move - 8-direction compass with small colour X/Y/Z"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none">
+                <path d="M12 2 V22 M2 12 H22"/>
+                <path d="M5 5 L19 19 M19 5 L5 19"/>
+                <path d="M12 2 L10.3 4.3 M12 2 L13.7 4.3"/>
+                <path d="M12 22 L10.3 19.7 M12 22 L13.7 19.7"/>
+                <path d="M2 12 L4.3 10.3 M2 12 L4.3 13.7"/>
+                <path d="M22 12 L19.7 10.3 M22 12 L19.7 13.7"/>
+            </g>
+            <path d="M8.25 10.6 L10.05 12.4 M10.05 10.6 L8.25 12.4" stroke="#e53935" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M10.75 10.6 L11.75 12.1 L12.75 10.6 M11.75 12.1 L11.75 13.4" stroke="#43a047" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M13.75 10.8 H15.75 L13.75 12.4 H15.75" stroke="#1e88e5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def set_column_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Set column - one faded column band over row lines"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <rect x="6" y="2" width="5" height="20" fill="#1976d2" opacity="0.3"/>
+            <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <line x1="2" y1="6"  x2="22" y2="6"/>
+                <line x1="2" y1="11" x2="22" y2="11"/>
+                <line x1="2" y1="16" x2="22" y2="16"/>
+                <line x1="2" y1="21" x2="22" y2="21"/>
+            </g>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def set_model_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Set model ID/name - overlapping Set/ID text, faded red M behind"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <text x="12" y="18" font-size="20" font-weight="700" fill="#e53935" opacity="0.3" font-family="sans-serif" text-anchor="middle">M</text>
+            <text x="-1" y="12" font-size="11" font-weight="700" fill="currentColor" font-family="sans-serif">Set</text>
+            <text x="9" y="22.5" font-size="13" font-weight="700" fill="currentColor" font-family="sans-serif">ID</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def check_ide_icon(size: int = 20, color: str = None) -> QIcon: #vers 2
+        """Check IDE - faded red checkmark behind IDE text, centred"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2.5 12.5 L9 20 L22 3" stroke="#e53935" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.3"/>
+            <text x="12" y="15" font-size="9.5" font-weight="700" text-anchor="middle" fill="currentColor" font-family="sans-serif">IDE</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+
+    @staticmethod
+    def check_ipl_icon(size: int = 20, color: str = None) -> QIcon: #vers 2
+        """Check IPL - faded green checkmark behind IPL text, centred"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <path d="M2.5 12.5 L9 20 L22 3" stroke="#43a047" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.3"/>
+            <text x="12" y="15" font-size="9.5" font-weight="700" text-anchor="middle" fill="currentColor" font-family="sans-serif">IPL</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def merge_ipl_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Merge IPL - two bracketed ipl sources, arrow into one IPL"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <text x="1" y="7" font-size="6" font-weight="700" fill="#e53935" opacity="0.85" font-family="sans-serif">{ipl</text>
+            <text x="4.5" y="9.5" font-size="6" font-weight="700" fill="#43a047" opacity="0.85" font-family="sans-serif">ipl}</text>
+            <path d="M10.3 11.3 L13.2 14.2 M11.2 14.2 H13.2 V12.2" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="12" y="21.5" font-size="9" font-weight="800" fill="#1976d2" font-family="sans-serif" text-anchor="middle">IPL</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def merge_ide_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Merge IDE - two bracketed ide sources, arrow into one IDE"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <text x="0.5" y="7" font-size="6" font-weight="700" fill="#e53935" opacity="0.85" font-family="sans-serif">{ide</text>
+            <text x="4" y="9.5" font-size="6" font-weight="700" fill="#43a047" opacity="0.85" font-family="sans-serif">ide}</text>
+            <path d="M10.3 11.3 L13.2 14.2 M11.2 14.2 H13.2 V12.2" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="12" y="21.5" font-size="9" font-weight="800" fill="#1976d2" font-family="sans-serif" text-anchor="middle">IDE</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg_data, size, color)
+    
+
+    @staticmethod
+    def generics_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Generics - Gen with blue arrow underline, objs in red below"""
+        svg_data = '''<svg viewBox="0 0 24 24">
+            <text x="1.5" y="13" font-size="10" font-weight="800" fill="currentColor" font-family="sans-serif">Gen</text>
+            <path d="M5 13.5 H23 M21 12 L23.3 13.5 L21 15" stroke="#1976d2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <text x="9.5" y="18" font-size="6" font-weight="700" fill="#e53935" font-family="sans-serif">objs</text>
         </svg>'''
         return SVGIconFactory._create_icon(svg_data, size, color)
     
@@ -1320,11 +2297,17 @@ class SVGIconFactory: #vers 8
     
 
     @staticmethod
-    def convert_icon(size: int = 20, color: str = None) -> QIcon: #vers 7
-        """Convert/transform icon"""
+    def convert_icon(size: int = 20, color: str = None) -> QIcon: #vers 12
+        """Convert - A/B boxes overlap, matching swap arrows"""
         svg_data = '''<svg viewBox="0 0 24 24">
-            <path d="M21 10c0-1.1-.9-2-2-2h-6.3L15 5.7C15.4 5.3 15.4 4.7 15 4.3L13.7 3 9 7.7V5c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-2.7l4.7 4.7 1.3-1.3c.4-.4.4-1 0-1.4L12.7 16H19c1.1 0 2-.9 2-2v-4z"
-                fill="currentColor"/>
+            <rect x="2" y="3" width="11" height="11" rx="1.5" fill="none" stroke="#43a047" stroke-width="1.6"/>
+            <text x="7.5" y="12.5" font-size="8" font-weight="800" text-anchor="middle" fill="#43a047" font-family="sans-serif">A</text>
+            <rect x="11" y="10" width="11" height="11" rx="1.5" fill="none" stroke="#ff4433" stroke-width="1.6"/>
+            <text x="16.5" y="19.5" font-size="8" font-weight="800" text-anchor="middle" fill="#ff4433" font-family="sans-serif">B</text>
+            <path d="M14.5 4.5 Q18 4.5 18 8" stroke="#ff4433" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+            <path d="M16.3 6.3 L18 8 L19.3 6.1" stroke="#ff4433" stroke-width="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 19.5 Q6 19.5 6 16" stroke="#43a047" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+            <path d="M7.7 17.7 L6 16 L4.7 17.9" stroke="#43a047" stroke-width="1.0" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>'''
         return SVGIconFactory._create_icon(svg_data, size, color)
 
@@ -1732,7 +2715,7 @@ class SVGIconFactory: #vers 8
         return SVGIconFactory._create_icon(svg_data, size, color)
 
     @staticmethod
-    def ai_app_icon() -> QIcon: #vers 1
+    def ai_circle_icon() -> QIcon: #vers 1
         """Generate a full-colour app icon for AI Workshop (window icon, taskbar)."""
         from PyQt6.QtGui import QPainter, QPixmap, QRadialGradient, QColor, QBrush, QPen, QFont
         from PyQt6.QtCore import Qt, QPointF
@@ -2175,6 +3158,145 @@ class SVGIconFactory: #vers 8
             <rect x="19.5" y="0.5" width="4" height="4" fill="#40c8d8"/>
             <rect x="0.5" y="19.5" width="4" height="4" fill="#40c8d8"/>
             <rect x="19.5" y="19.5" width="4" height="4" fill="#40c8d8"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_select_ellipse_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Ellipse select - cyan dashed ellipse with solid handles, same selection family as select."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="12" cy="12" rx="10" ry="10" fill="none" stroke="#40c8d8" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="9.8" y="0.3" width="4.4" height="4.4" fill="#40c8d8"/>
+            <rect x="9.8" y="19.3" width="4.4" height="4.4" fill="#40c8d8"/>
+            <rect x="0.3" y="9.8" width="4.4" height="4.4" fill="#40c8d8"/>
+            <rect x="19.3" y="9.8" width="4.4" height="4.4" fill="#40c8d8"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_drape_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Drape - blue cloth with a round hole to work in."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" fill="#2f4fb8" fill-opacity="0.85" d="M2 2h20v20H2z M12 6a6 6 0 1 0 0.01 0z"/>
+            <circle cx="12" cy="12" r="6" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_drape_invert_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Invert drape - holes become cloth patches, cloth becomes open."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="12" cy="12" r="6" fill="#2f4fb8" fill-opacity="0.85"/>
+            <path d="M4 9a8 8 0 0 1 8-6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 15a8 8 0 0 1-8 6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_drape_lock_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Lock editing - cloth with padlock over the closed area."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="2" fill="#2f4fb8" fill-opacity="0.85"/>
+            <rect x="7" y="11" width="10" height="8" rx="1.5" fill="#ffffff"/>
+            <path d="M9 11V8.5a3 3 0 0 1 6 0V11" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_recolour_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Recolour selection - three tinted discs inside a dashed hole."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="9.5" cy="10" r="4.2" fill="#e8403a" fill-opacity="0.85"/>
+            <circle cx="14.5" cy="10" r="4.2" fill="#3acb55" fill-opacity="0.85"/>
+            <circle cx="12" cy="14.5" r="4.2" fill="#3a6be8" fill-opacity="0.85"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_fill_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Fill hole - solid colour in a round hole."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" fill="#e8a23a" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_clear_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Clear hole to transparent - checkerboard disc."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <clipPath id="hc"><circle cx="12" cy="12" r="9"/></clipPath>
+            <g clip-path="url(#hc)"><rect x="2" y="2" width="20" height="20" fill="#ffffff"/>
+            <rect x="2" y="2" width="5" height="5" fill="#9aa0aa"/><rect x="12" y="2" width="5" height="5" fill="#9aa0aa"/>
+            <rect x="7" y="7" width="5" height="5" fill="#9aa0aa"/><rect x="17" y="7" width="5" height="5" fill="#9aa0aa"/>
+            <rect x="2" y="12" width="5" height="5" fill="#9aa0aa"/><rect x="12" y="12" width="5" height="5" fill="#9aa0aa"/>
+            <rect x="7" y="17" width="5" height="5" fill="#9aa0aa"/><rect x="17" y="17" width="5" height="5" fill="#9aa0aa"/></g>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_alpha_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Set alpha in hole - disc fading to transparent."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="ha" x1="0" x2="1"><stop offset="0" stop-color="#e8a23a" stop-opacity="1"/><stop offset="1" stop-color="#e8a23a" stop-opacity="0.1"/></linearGradient></defs>
+            <circle cx="12" cy="12" r="9" fill="url(#ha)" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_invert_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Invert colours in hole - disc half light, half dark."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3a9 9 0 0 0 0 18z" fill="#f2f2f2"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="#1c1c1c"/>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_toalpha_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Colour to alpha - picked colour in the hole becomes transparent."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="ta"><circle cx="12" cy="12" r="9"/></clipPath></defs>
+            <g clip-path="url(#ta)"><rect x="2" y="2" width="10" height="20" fill="#e8a23a"/>
+            <rect x="12" y="2" width="10" height="20" fill="#ffffff"/>
+            <rect x="12" y="2" width="5" height="5" fill="#9aa0aa"/><rect x="17" y="7" width="5" height="5" fill="#9aa0aa"/>
+            <rect x="12" y="12" width="5" height="5" fill="#9aa0aa"/><rect x="17" y="17" width="5" height="5" fill="#9aa0aa"/></g>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_pick_alpha_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Pick colour to alpha - pipette over a checkered transparent patch."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="9" width="13" height="13" fill="#ffffff"/>
+            <rect x="2" y="9" width="4" height="4" fill="#9aa0aa"/><rect x="10" y="9" width="4" height="4" fill="#9aa0aa"/>
+            <rect x="6" y="13" width="4" height="4" fill="#9aa0aa"/><rect x="14" y="13" width="1" height="4" fill="#9aa0aa"/>
+            <rect x="2" y="17" width="4" height="4" fill="#9aa0aa"/><rect x="10" y="17" width="4" height="4" fill="#9aa0aa"/>
+            <rect x="2" y="9" width="13" height="13" fill="none" stroke="#40c8d8" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <path d="M20.5 3.5a2.1 2.1 0 0 0-3 0l-3.2 3.2-1-1-1.4 1.4 1 1-5 5 .7 2.2 2.2.7 5-5 1 1 1.4-1.4-1-1 3.3-3.2a2.1 2.1 0 0 0 0-3z" fill="#e8a23a" stroke="#1c1c1c" stroke-width="0.8"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_hole_fillalpha_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Add colour to alpha - transparent pixels in the hole take the colour."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <defs><clipPath id="fa"><circle cx="12" cy="12" r="9"/></clipPath></defs>
+            <g clip-path="url(#fa)"><rect x="2" y="2" width="20" height="20" fill="#9aa0aa"/>
+            <rect x="7" y="7" width="10" height="10" fill="#3a6be8"/>
+            <rect x="2" y="2" width="5" height="5" fill="#ffffff"/><rect x="12" y="2" width="5" height="5" fill="#ffffff"/>
+            <rect x="2" y="12" width="5" height="5" fill="#ffffff"/><rect x="17" y="17" width="5" height="5" fill="#ffffff"/></g>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="#40c8d8" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_drape_colour_add_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Pick colour, add it to the open area - pipette with plus."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20l1-4 9-9 3 3-9 9z" fill="#40c8d8" stroke="#40c8d8" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M13 6l2-2a2.2 2.2 0 0 1 3 0l2 2a2.2 2.2 0 0 1 0 3l-2 2z" fill="#40c8d8"/>
+            <circle cx="18" cy="18" r="5" fill="#2f4fb8"/><path d="M18 15.5v5M15.5 18h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp_drape_colour_sub_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Pick colour, cut it out of the open area - pipette with minus."""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 20l1-4 9-9 3 3-9 9z" fill="#40c8d8" stroke="#40c8d8" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M13 6l2-2a2.2 2.2 0 0 1 3 0l2 2a2.2 2.2 0 0 1 0 3l-2 2z" fill="#40c8d8"/>
+            <circle cx="18" cy="18" r="5" fill="#2f4fb8"/><path d="M15.5 18h5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
         </svg>''', size, color)
 
     @staticmethod
@@ -3507,6 +4629,15 @@ class SVGIconFactory: #vers 8
         </svg>''', size, color)
 
     @staticmethod
+    def sound_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Audio / sound indicator - speaker with waves"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 5 L6 9 H2 V15 H6 L11 19 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M15.5 8.5 C16.5 10 16.5 14 15.5 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18.5 5.5 C20.5 8 20.5 16 18.5 18.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>''', size, color)
+
+    @staticmethod
     def delay_timer_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
         """Capture delay - stopwatch"""
         return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -3748,6 +4879,402 @@ class SVGIconFactory: #vers 8
             <path d="M4 7 Q12 0 20 7 Q12 14 4 7 Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
             <circle cx="12" cy="7" r="2.3" fill="currentColor"/>
         </svg>''', size, color)
+
+    @staticmethod
+    def model_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Model Workshop application icon - mesh cube"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="mdlappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#2a5fd0;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#16327a;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#mdlappG)"/>
+            <path d="M32 7 L50 17 V35 L32 45 L14 35 V17 Z" fill="#16327a" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M14 17 L32 27 L50 17 M32 27 V45" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M32 7 L32 27" stroke="#8ab4ff" stroke-width="2" opacity="0.7"/>
+            <circle cx="32" cy="27" r="2.6" fill="#ffc84a"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">MDL</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dp5_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """DP5 Paint application icon - palette"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="dp5appG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#d08a10;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#7a4a06;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#dp5appG)"/>
+            <path d="M32 8 C17 8 8 17 8 28 C8 38 16 42 22 40 C27 38 26 44 31 45 C42 47 56 40 56 27 C56 15 46 8 32 8 Z" fill="#f3e2b8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="22" cy="21" r="4" fill="#e03a3a"/><circle cx="33" cy="16" r="4" fill="#3ac0e0"/>
+            <circle cx="44" cy="22" r="4" fill="#4ac850"/><circle cx="46" cy="33" r="3.6" fill="#8a4ae0"/>
+            <ellipse cx="25" cy="33" rx="4.4" ry="3.6" fill="#7a4a06"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">DP5</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def radar_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Radar Workshop application icon - radar sweep"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="rdrappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#0f6a5a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#07403a;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#rdrappG)"/>
+            <circle cx="32" cy="27" r="19" fill="#07403a" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="32" cy="27" r="11" fill="none" stroke="#9ff0d8" stroke-width="1.6" opacity="0.7"/>
+            <path d="M32 8 V46 M13 27 H51" stroke="#9ff0d8" stroke-width="1.2" opacity="0.5"/>
+            <path d="M32 27 L45 14" stroke="#ffc84a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="40" cy="35" r="2.8" fill="#ff5a4a"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">RDR</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def data_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Data Workshop application icon - hexagon with code brackets"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="datappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4a5a88;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#262e50;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#datappG)"/>
+            <path d="M32 7 L50 17 V37 L32 47 L14 37 V17 Z" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M26 20 L19 27 L26 34 M38 20 L45 27 L38 34" fill="none" stroke="#7ad8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="27" r="2.6" fill="#ffc84a"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">DATA</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def cutscene_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Cutscene Workshop application icon - clapperboard"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="cutappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#6a3ab0;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#3a1f70;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#cutappG)"/>
+            <rect x="9" y="21" width="46" height="26" rx="3" fill="#3a1f70" stroke="#ffffff" stroke-width="2.5"/>
+            <path d="M9 21 L14 8 L55 14 L55 21 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 21 L25 10 M33 21 L38 11 M46 21 L50 12" stroke="#3a1f70" stroke-width="4"/>
+            <path d="M27 28 L40 34 L27 40 Z" fill="#ffc84a"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">CUT</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def weapon_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Weapon Workshop application icon - pistol"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="wpnappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#5a6470;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#2c333c;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#wpnappG)"/>
+            <path d="M7 20 H44 V25 H34 V32 L29 40 H22 L25 32 H20 V27 H7 Z" fill="#e8edf2" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="44" y="20" width="12" height="5" fill="#ffc84a"/>
+            <circle cx="30" cy="29" r="1.8" fill="#2c333c"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">WPN</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def viewer_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Model Viewer application icon - eye over mesh"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="viewappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#1a8aa8;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#0c4a62;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#viewappG)"/>
+            <path d="M5 28 Q32 6 59 28 Q32 50 5 28 Z" fill="#0c4a62" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M32 14 L44 34 H20 Z" fill="none" stroke="#7ad8ff" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="32" cy="28" r="5.5" fill="#ffc84a" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">VIEW</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def browser_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """IMG Browser application icon - folder with magnifier"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="brwappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#7a7a20;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#46460f;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#brwappG)"/>
+            <path d="M7 14 H25 L29 20 H57 V46 H7 Z" fill="#46460f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="28" cy="31" r="7" fill="none" stroke="#ffc84a" stroke-width="3"/>
+            <path d="M33 36 L42 44" stroke="#ffc84a" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">IMG</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def ai_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """AI Workshop application icon - chat bubble with spark"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="aiappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#b0307a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#6a1848;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#aiappG)"/>
+            <path d="M10 10 H54 Q58 10 58 14 V34 Q58 38 54 38 H28 L18 47 V38 H10 Q6 38 6 34 V14 Q6 10 10 10 Z" fill="#6a1848" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M32 15 L34.5 22 L42 24.5 L34.5 27 L32 34 L29.5 27 L22 24.5 L29.5 22 Z" fill="#ffc84a"/>
+            <circle cx="46" cy="18" r="2" fill="#ffffff"/><circle cx="18" cy="30" r="1.6" fill="#ffffff"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">AI</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def ifp_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """IFP animation editor application icon - running figure"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ifpappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#d0601a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#7a3208;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#ifpappG)"/>
+            <circle cx="31" cy="12" r="4.5" fill="#f0c090" stroke="#ffffff" stroke-width="2"/>
+            <path d="M30 17 L28 30 M29 21 L20 25 M29 21 L38 18 M28 30 L21 40 M28 30 L36 38 L41 45" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 22 H14 M5 30 H13 M8 38 H15" stroke="#ffc84a" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">IFP</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def dat_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """DAT file editor application icon - text sheet"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="datappG2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3a4ab8;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#1c2468;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#datappG2)"/>
+            <path d="M17 7 H38 L48 17 V46 H17 Z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M38 7 V17 H48" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M23 26 H42 M23 32 H42 M23 38 H34" stroke="#7ad8ff" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">DAT</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def ide_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """IDE editor application icon - code window"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ideappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3a6a88;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#1c3a50;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#ideappG)"/>
+            <rect x="8" y="9" width="48" height="36" rx="3" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+            <path d="M8 18 H56" stroke="#ffffff" stroke-width="2.6"/>
+            <path d="M14 26 H30 M14 32 H38 M14 38 H26" stroke="#7ad8ff" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="40" y="35" width="5" height="7" fill="#ffc84a"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">IDE</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def tree_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Directory tree application icon - folder hierarchy"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="treeappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3a8a2a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#1c4a12;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#treeappG)"/>
+            <rect x="24" y="8" width="16" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <path d="M32 17 V27 M16 27 H48 M16 27 V32 M32 27 V32 M48 27 V32" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="8" y="32" width="16" height="9" rx="2" fill="#ffc84a" stroke="#ffffff" stroke-width="2"/>
+            <rect x="24" y="32" width="16" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <rect x="40" y="32" width="16" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">TREE</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def tc_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Total Commander style icon - two file panes and [TC]"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="tcappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#2a5aa8;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#12306a;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#tcappG)"/>
+            <rect x="6" y="7" width="23" height="30" rx="2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <rect x="35" y="7" width="23" height="30" rx="2" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <path d="M10 14 H25 M10 20 H25 M10 26 H25 M39 14 H54 M39 20 H54 M39 26 H54" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <rect x="9" y="17.5" width="17" height="5" fill="#ffc84a"/>
+            <path d="M10 20 H25" stroke="#12306a" stroke-width="2" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="15" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">[TC]</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def cull_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Cull zones application icon - dashed zone box"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="cullappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#8a3a8a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#4a1a4a;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#cullappG)"/>
+            <rect x="9" y="11" width="46" height="32" rx="2" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="5 3"/>
+            <rect x="20" y="20" width="24" height="14" fill="#ffc84a" fill-opacity="0.6" stroke="#ffffff" stroke-width="2"/>
+            <path d="M32 8 V14 M32 40 V46" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">CULL</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def carcols_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Carcols application icon - colour swatches"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="carcappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#444a58;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#22262e;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#carcappG)"/>
+            <rect x="9" y="10" width="14" height="14" rx="2" fill="#e03a3a" stroke="#ffffff" stroke-width="1.6"/>
+            <rect x="25" y="10" width="14" height="14" rx="2" fill="#3a8ae0" stroke="#ffffff" stroke-width="1.6"/>
+            <rect x="41" y="10" width="14" height="14" rx="2" fill="#4ac850" stroke="#ffffff" stroke-width="1.6"/>
+            <rect x="9" y="26" width="14" height="14" rx="2" fill="#ffc84a" stroke="#ffffff" stroke-width="1.6"/>
+            <rect x="25" y="26" width="14" height="14" rx="2" fill="#e8edf2" stroke="#ffffff" stroke-width="1.6"/>
+            <rect x="41" y="26" width="14" height="14" rx="2" fill="#8a4ae0" stroke="#ffffff" stroke-width="1.6"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">CARC</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def weather_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Weather application icon - sun and cloud"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="wthrappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3a8ad8;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#1a4a8a;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#wthrappG)"/>
+            <circle cx="22" cy="19" r="7.5" fill="#ffc84a"/>
+            <path d="M20 43 Q11 43 11 36 Q11 30 18 30 Q20 21 31 22 Q40 23 40 31 Q51 31 51 37 Q51 43 44 43 Z" fill="#ffffff"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">WTHR</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def gxt_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """GXT font and text application icon - letters"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="gxtappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#b89a10;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#6a5806;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#gxtappG)"/>
+            <text x="32" y="38" font-size="30" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">Aa</text>
+            <path d="M12 44 H52" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">GXT</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def menu_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
+        """Menu editor application icon - list of items"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="menuappG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#d05a4a;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#782a20;stop-opacity:1"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="64" height="64" rx="12" ry="12" fill="url(#menuappG)"/>
+            <rect x="10" y="9" width="44" height="9" rx="2" fill="#ffc84a"/>
+            <rect x="10" y="22" width="44" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+            <rect x="10" y="35" width="44" height="9" rx="2" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+            <path d="M16 13.5 H38 M16 26.5 H34 M16 39.5 H40" stroke="#782a20" stroke-width="2" stroke-linecap="round"/>
+            <text x="32" y="57" font-size="12" fill="#ffffff" text-anchor="middle"
+                font-weight="bold" font-family="Arial, sans-serif">MENU</text>
+        </svg>''', size, color)
+
+    @staticmethod
+    def compact_list_icon(size: int = 20, color: str = None) -> QIcon: #vers 1
+        """Compact list view - five tight lines"""
+        return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <line x1="3" y1="4"  x2="21" y2="4"  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="3" y1="8"  x2="17" y2="8"  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="3" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="3" y1="20" x2="19" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>''', size, color)
+
+    _EXT_COLOURS = {
+        'model':   ('#3a6ab8', ('dff', 'wdr', 'mdl', 'obj', 'nif', 'ide')),
+        'texture': ('#2f9a5a', ('txd', 'png', 'jpg', 'jpeg', 'bmp', 'tga', 'dds', 'gif', 'xtx', 'wtd')),
+        'collide': ('#d0701a', ('col', 'cst', 'zon')),
+        'archive': ('#8a3a8a', ('img', 'dir', 'rpf', 'zip', '7z', 'rar', 'gz')),
+        'data':    ('#c0a020', ('dat', 'ipl', 'cfg', 'ini', 'xml', 'json', 'txt', 'cut', 'ide', 'gxt')),
+        'audio':   ('#b03a6a', ('wav', 'mp3', 'ogg', 'adf', 'vb', 'at3', 'sfx', 'raw', 'flac')),
+        'code':    ('#4a8a9a', ('scm', 'py', 'cs', 'lua', 'sh', 'bat', 'exe', 'dll', 'asi', 'cleo')),
+        'anim':    ('#5a8a2a', ('ifp', 'anim', 'ped')),
+    }
+
+    @staticmethod
+    def ext_file_icon(ext: str, size: int = 48, color: str = None) -> QIcon: #vers 1
+        """File page icon with the extension letters, coloured by file kind."""
+        e = (ext or '').lstrip('.').lower()
+        shown = (e or 'file').upper()[:4]
+        base = '#6a7482'
+        for col, exts in SVGIconFactory._EXT_COLOURS.values():
+            if e in exts:
+                base = col
+                break
+        fs = 15 if len(shown) <= 3 else 12
+        svg = f'''<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 3 H29 L39 13 V43 a2 2 0 0 1 -2 2 H10 a2 2 0 0 1 -2 -2 V5 a2 2 0 0 1 2 -2 Z"
+                  fill="{base}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M29 3 V13 H39" fill="#ffffff" fill-opacity="0.35" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+            <text x="23.5" y="33" font-size="{fs}" fill="#ffffff" text-anchor="middle" font-weight="bold"
+                  font-family="Arial, sans-serif">{shown}</text>
+        </svg>'''
+        return SVGIconFactory._create_icon(svg, size, color)
 
     @staticmethod
     def disc_app_icon(size: int = 64, color: str = None) -> QIcon: #vers 1
@@ -4598,7 +6125,6 @@ class SVGIconFactory: #vers 8
             <rect x="15" y="2" width="7" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/>
             <rect x="8.5" y="14" width="7" height="8" rx="1" fill="#e03030" opacity="0.9"/>
             <path d="M5.5,11.5 L5.5,13 C5.5,15 7,16.5 8.2,17" fill="none" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M18.5,11.5 L18.5,13 C18.5,15 17,16.5 15.8,17" fill="none" stroke="currentColor" stroke-width="1.4"/>
         </svg>''', size, color)
 
     @staticmethod
@@ -5167,23 +6693,13 @@ class SVGIconFactory: #vers 8
 
 
 
-def get_extract_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Extract icon - dotted border box with downward arrow"""
-    icon = SVGIconFactory.get_extract_icon(size, color)
-    if bg_color:
-        from PyQt6.QtGui import QPixmap, QPainter, QColor
-        from PyQt6.QtCore import Qt, QRect
-        pm = QPixmap(size, size)
-        pm.fill(Qt.GlobalColor.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor(bg_color))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawRoundedRect(0, 0, size, size, 4, 4)
-        icon.paint(p, QRect(2, 2, size-4, size-4))
-        p.end()
-        return QIcon(pm)
-    return icon
+def get_extract_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Extract - dashed box, green arrow pulling out right"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2.5" y="4" width="13" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="3 2"/>
+        <path d="M8 12h13.5M17.5 8l4 4-4 4" stroke="#3CB371" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
+
 
 def get_checkmark_icon(size: int = 24, color: str = None) -> QIcon:
     """Wrapper for SVGIconFactory.get_checkmark_icon"""
@@ -5245,9 +6761,12 @@ def get_cut_icon(size: int = 24, color: str = None) -> QIcon:
     """Wrapper for SVGIconFactory.get_cut_icon"""
     return SVGIconFactory.get_cut_icon(size, color)
 
-def get_rename_icon(size: int = 24, color: str = None) -> QIcon:
-    """Wrapper for SVGIconFactory.get_rename_icon"""
-    return SVGIconFactory.get_rename_icon(size, color)
+def get_rename_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
+    """Rename - text line, yellow pencil"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 20h8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M15.5 4.5l4 4L10 18H6v-4z" stroke="#F0B030" stroke-width="2.2" fill="#F0B030" fill-opacity="0.35" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
 
 def get_terminal_icon(size: int = 24, color: str = None) -> QIcon:
     """Wrapper for SVGIconFactory.get_terminal_icon"""
@@ -5361,24 +6880,13 @@ def get_open_icon(size: int = 24, color: str = None, bg_color: str = None) -> QI
         return QIcon(pm)
     return icon
 
-def get_refresh_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Wrapper for SVGIconFactory.get_refresh_icon"""
-    icon = SVGIconFactory.get_refresh_icon(size, color)
-    if bg_color:
-        from PyQt6.QtGui import QPixmap, QPainter, QColor
-        from PyQt6.QtCore import Qt
-        pm = QPixmap(size, size)
-        pm.fill(Qt.GlobalColor.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor(bg_color))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawRoundedRect(0, 0, size, size, 4, 4)
-        from PyQt6.QtCore import QRect
-        icon.paint(p, QRect(2, 2, size-4, size-4))
-        p.end()
-        return QIcon(pm)
-    return icon
+def get_refresh_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Refresh - two green circling arrows"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 8a8.5 8.5 0 00-15-1.5M4 16a8.5 8.5 0 0015 1.5" stroke="#3CB371" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 3v5h-5M4 21v-5h5" stroke="#3CB371" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
+
 
 def get_search_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
     """Wrapper for SVGIconFactory.get_search_icon"""
@@ -5399,43 +6907,20 @@ def get_search_icon(size: int = 24, color: str = None, bg_color: str = None) -> 
         return QIcon(pm)
     return icon
 
-def get_export_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Wrapper for SVGIconFactory.get_export_icon"""
-    icon = SVGIconFactory.get_export_icon(size, color)
-    if bg_color:
-        from PyQt6.QtGui import QPixmap, QPainter, QColor
-        from PyQt6.QtCore import Qt
-        pm = QPixmap(size, size)
-        pm.fill(Qt.GlobalColor.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor(bg_color))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawRoundedRect(0, 0, size, size, 4, 4)
-        from PyQt6.QtCore import QRect
-        icon.paint(p, QRect(2, 2, size-4, size-4))
-        p.end()
-        return QIcon(pm)
-    return icon
+def get_export_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Export - tray with blue arrow going out"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14v5a2 2 0 002 2h14a2 2 0 002-2v-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 15V3M7 8l5-5 5 5" stroke="#3B8FE0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
 
-def get_import_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Wrapper for SVGIconFactory.get_import_icon"""
-    icon = SVGIconFactory.get_import_icon(size, color)
-    if bg_color:
-        from PyQt6.QtGui import QPixmap, QPainter, QColor
-        from PyQt6.QtCore import Qt
-        pm = QPixmap(size, size)
-        pm.fill(Qt.GlobalColor.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor(bg_color))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawRoundedRect(0, 0, size, size, 4, 4)
-        from PyQt6.QtCore import QRect
-        icon.paint(p, QRect(2, 2, size-4, size-4))
-        p.end()
-        return QIcon(pm)
-    return icon
+
+def get_import_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Import - tray with red arrow coming in"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14v5a2 2 0 002 2h14a2 2 0 002-2v-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 3v12M7 10l5 5 5-5" stroke="#E04848" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
 
 def get_warning_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
     """Wrapper for SVGIconFactory.get_warning_icon"""
@@ -5643,24 +7128,13 @@ def get_save_icon(size: int = 24, color: str = None, bg_color: str = None) -> QI
         return QIcon(pm)
     return icon
 
-def get_remove_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Wrapper for SVGIconFactory.get_remove_icon"""
-    icon = SVGIconFactory.get_remove_icon(size, color)
-    if bg_color:
-        from PyQt6.QtGui import QPixmap, QPainter, QColor
-        from PyQt6.QtCore import Qt
-        pm = QPixmap(size, size)
-        pm.fill(Qt.GlobalColor.transparent)
-        p = QPainter(pm)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setBrush(QColor(bg_color))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawRoundedRect(0, 0, size, size, 4, 4)
-        from PyQt6.QtCore import QRect
-        icon.paint(p, QRect(2, 2, size-4, size-4))
-        p.end()
-        return QIcon(pm)
-    return icon
+def get_remove_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Remove - bin with red cross"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 10.5l5 5M14.5 10.5l-5 5" stroke="#E04848" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
+
 
 def get_view_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
     """Wrapper for SVGIconFactory.get_view_icon"""
@@ -5950,12 +7424,15 @@ def get_merge_icon(size: int = 24, color: str = None, bg_color: str = None) -> Q
         <rect x="8.5" y="18" width="7" height="4" rx="1.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>''', size, color, bg_color)
 
-def get_split_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """One file splitting into two - handdrawn outline"""
+def get_split_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """One file splitting into two: the merge icon flipped vertically"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8.5" y="2" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12 7v4M6 11H4v8h7v-8H6z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18 11h2v8h-7v-8h5z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(0 24) scale(1 -1)">
+        <rect x="2" y="2" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="14" y="2" width="8" height="7" rx="1.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 9v3h12V9M12 12v6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="8.5" y="18" width="7" height="4" rx="1.5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
     </svg>''', size, color, bg_color)
 
 def get_convert_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
@@ -5967,64 +7444,77 @@ def get_convert_icon(size: int = 24, color: str = None, bg_color: str = None) ->
         <path d="M21 16H3" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
     </svg>''', size, color, bg_color)
 
-def get_import_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Import with options - down arrow + small gear"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24">
-        <path d="M16 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l4 4 4-4M11 14V3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="19" cy="6" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        <circle cx="19" cy="6" r="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+def get_reload_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
+    """Reload from disk - document with blue circling arrow"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 2v5h5M18 7v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 16a4.5 4.5 0 11-1.3-3.2M21 11.5v3.3h-3.3" stroke="#3B8FE0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>''', size, color, bg_color)
 
-def get_export_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Export with options - up arrow + small gear"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24">
-        <path d="M16 9v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4M7 14l4-4 4 4M11 10v11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="19" cy="18" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        <circle cx="19" cy="18" r="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+def get_import_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Import via - tray, red arrow in, orange options dot"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14v5a2 2 0 002 2h14a2 2 0 002-2v-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 3v12M6.5 10.5L11 15l4.5-4.5" stroke="#E04848" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18.5" cy="5.5" r="4" fill="#F0A030"/>
+        <circle cx="18.5" cy="5.5" r="1.5" fill="#202020"/>
     </svg>''', size, color, bg_color)
 
-def get_dump_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Dump all entries - document with downward burst"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24">
+def get_export_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Export via - tray, blue arrow out, orange options dot"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 14v5a2 2 0 002 2h9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 14V3M6.5 7.5L11 3l4.5 4.5" stroke="#3B8FE0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18.5" cy="18.5" r="4" fill="#F0A030"/>
+        <circle cx="18.5" cy="18.5" r="1.5" fill="#202020"/>
+    </svg>''', size, color, bg_color)
+
+
+def get_dump_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Dump all entries - document, purple arrow out of the bottom"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
-        <path d="M14 2v6h6M12 11v6M9 14l3 3 3-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 2v6h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 10v8M8.5 14.5L12 18l3.5-3.5" stroke="#A070E8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>''', size, color, bg_color)
 
-def get_remove_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Remove with options - minus + gear"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24">
-        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="19" cy="18" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        <circle cx="19" cy="18" r="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
-    </svg>''', size, color, bg_color)
-
-def get_select_all_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Select all - dashed border with tick - handdrawn"""
+def get_remove_via_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Remove via - bin, red cross, orange options dot"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="5 2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M7 12l4 4 6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 6h14M7.5 6V4h5v2M5 6l1 14h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7.5 10.5l4.5 4.5M12 10.5L7.5 15" stroke="#E04848" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18.5" cy="18.5" r="4" fill="#F0A030"/>
+        <circle cx="18.5" cy="18.5" r="1.5" fill="#202020"/>
     </svg>''', size, color, bg_color)
 
-def get_select_inverse_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Inverse selection - two overlapping boxes"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24">
-        <rect x="3" y="3" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
-        <rect x="9" y="9" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="3 2" stroke-linejoin="round"/>
-        <path d="M9 9h6v6H9z" stroke="none" fill="currentColor" fill-opacity="0.3"/>
-    </svg>''', size, color, bg_color)
 
-def get_sort_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Sort - three lines + down arrow - handdrawn"""
+def get_select_all_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Select all - dashed border, green tick"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 6h18M3 12h12M3 18h7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <path d="M19 10v9M16 16l3 3 3-3" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-dasharray="5 2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 12l4 4 6-6" stroke="#3CB371" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>''', size, color, bg_color)
 
-def get_pin_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
-    """Pin/thumbtack - handdrawn outline"""
+def get_select_inverse_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Inverse selection - outline box, blue filled box"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 3h6v5l2 3H7l2-3V3z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12 11v10M9 11h6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="3" y="3" width="12" height="12" rx="1" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <rect x="9" y="9" width="12" height="12" rx="1" stroke="#3B8FE0" stroke-width="2" fill="#3B8FE0" fill-opacity="0.45" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
+
+def get_sort_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Sort - three lines, orange down arrow"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 6h18M3 12h12M3 18h7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M19 10v9M16 16l3 3 3-3" stroke="#F0A030" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>''', size, color, bg_color)
+
+def get_pin_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 3
+    """Pin - red thumbtack head, grey needle"""
+    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 3h6v5l2 3H7l2-3V3z" stroke="#E04848" stroke-width="2" fill="#E04848" fill-opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 11v10" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     </svg>''', size, color, bg_color)
 
 def get_col_workshop_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
@@ -6105,17 +7595,6 @@ def get_recent_scans_icon(size: int = 24, color: str = None, bg_color: str = Non
 
 
 
-def get_radar_workshop_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """Radar Workshop — radar cross / map grid"""
-    return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/>
-        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-opacity="0.6"/>
-        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-        <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
-        <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
-        <path d="M12 12 L18 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>''', size, color, bg_color)
-
 def get_water_anchor_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
     """Water Workshop — anchor"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -6135,14 +7614,13 @@ def get_dp5_panel_icon(size: int = 24, color: str = None, bg_color: str = None) 
     </svg>''', size, color, bg_color)
 
 
-def get_ipl_editor_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """IPL Editor — placement map with pin"""
+def get_data_workshop_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """Data Workshop - hexagon badge, code brackets, centre dot"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
-        <path d="M3 9h18M9 3v18" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
-        <path d="M15 7 Q15 10 12 13 Q9 10 9 7 Q9 4.5 12 4.5 Q15 4.5 15 7Z"
-              stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
-        <circle cx="12" cy="7" r="1.2" fill="currentColor"/>
+        <path d="M12 2 L20.5 6.5 V17.5 L12 22 L3.5 17.5 V6.5 Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+        <path d="M9.3 9 L7 12 L9.3 15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14.7 9 L17 12 L14.7 15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
     </svg>''', size, color, bg_color)
 
 def get_paths_map_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
@@ -6377,10 +7855,12 @@ def get_peds_icon(size: int = 24, color: str = None, bg_color: str = None) -> QI
     </svg>''', size, color, bg_color)
 
 
-def get_ipf_anim_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """IFP animation - running figure with motion lines"""
+def get_ipf_anim_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """IFP animation - coloured IFP letters"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="14" cy="4" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M13 7l-2 6 4 3v5M11 13l-4 3M13 8l4 3M2 9h4M1 13h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="1" y="17" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#E04848">I</text>
+        <text x="6" y="17" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#3CB371">F</text>
+        <text x="14" y="17" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#3B8FE0">P</text>
     </svg>''', size, color, bg_color)
 
 
@@ -6434,26 +7914,13 @@ def get_tba_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIc
     </svg>''', size, color, bg_color)
 
 
-def get_dat_browser_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
-    """DAT Browser — database table with rows"""
+def get_dat_browser_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 2
+    """DAT Browser - table with DAT letters over it"""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <!-- Table outline -->
-        <rect x="3" y="4" width="18" height="16" rx="2"
-              stroke="currentColor" stroke-width="2" fill="none"/>
-        <!-- Header row divider -->
-        <line x1="3" y1="9" x2="21" y2="9"
-              stroke="currentColor" stroke-width="2"/>
-        <!-- Column divider -->
-        <line x1="10" y1="4" x2="10" y2="20"
-              stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-        <!-- Data rows -->
-        <line x1="3" y1="13" x2="21" y2="13"
-              stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-        <line x1="3" y1="17" x2="21" y2="17"
-              stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
-        <!-- Header fill hint -->
-        <rect x="3" y="4" width="18" height="5" rx="2"
-              fill="currentColor" fill-opacity="0.12"/>
+        <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none" opacity="0.55"/>
+        <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2" opacity="0.55"/>
+        <line x1="3" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="1.2" opacity="0.4"/>
+        <text x="12" y="17" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="currentColor" stroke="none">DAT</text>
     </svg>''', size, color, bg_color)
 
 
@@ -7011,21 +8478,15 @@ def grid_icon(size: int = 20, color: str = None) -> 'QIcon': #vers 1
     </svg>''', size, color)
 
 
-def model_workshop_icon(size: int = 20, color: str = None) -> 'QIcon': #vers 1
-    """Model Workshop — isometric cube wireframe with vertex dots."""
+def model_workshop_icon(size: int = 20, color: str = None) -> 'QIcon': #vers 2
+    """Model Workshop - wireframe M: front face, depth edges, vertex dots."""
     return SVGIconFactory._create_icon('''<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <polyline points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5 12,3"
-                  stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
-        <line x1="12" y1="3"   x2="12" y2="12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2,1"/>
-        <line x1="4"  y1="7.5" x2="12" y2="12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2,1"/>
-        <line x1="20" y1="7.5" x2="12" y2="12" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2,1"/>
-        <circle cx="12" cy="3"    r="1.5" fill="currentColor"/>
-        <circle cx="20" cy="7.5"  r="1.5" fill="currentColor"/>
-        <circle cx="20" cy="16.5" r="1.5" fill="currentColor"/>
-        <circle cx="12" cy="21"   r="1.5" fill="currentColor"/>
-        <circle cx="4"  cy="16.5" r="1.5" fill="currentColor"/>
-        <circle cx="4"  cy="7.5"  r="1.5" fill="currentColor"/>
-        <circle cx="12" cy="12"   r="1.5" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1" fill="none" stroke-dasharray="1.5,1.2" opacity="0.75">
+            <polyline points="9,17 9,3 15,11 21,3 21,17"/><line x1="3" y1="21" x2="9" y2="17"/><line x1="3" y1="7" x2="9" y2="3"/><line x1="9" y1="15" x2="15" y2="11"/><line x1="15" y1="7" x2="21" y2="3"/><line x1="15" y1="21" x2="21" y2="17"/>
+        </g>
+        <polyline points="3,21 3,7 9,15 15,7 15,21" stroke="currentColor" stroke-width="1.9" fill="none"
+                  stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="3" cy="21" r="1.3" fill="currentColor"/><circle cx="3" cy="7" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="21" r="1.3" fill="currentColor"/>
     </svg>''', size, color)
 
 
@@ -7175,3 +8636,49 @@ SVGIconFactory.get_occlusion_icon   = staticmethod(get_occlusion_icon)
 SVGIconFactory.get_paths_icon       = staticmethod(get_paths_icon)
 SVGIconFactory.get_tracks_icon      = staticmethod(get_tracks_icon)
 SVGIconFactory.get_tcyc_toggle_icon = staticmethod(get_tcyc_toggle_icon)
+
+def get_rw_configurator_icon(size: int = 24, color: str = None, bg_color: str = None) -> QIcon: #vers 1
+    """RW CoreFramework Configurator — circuit board with RW badge and patch wrench."""
+    svg = '''<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dark background -->
+        <rect width="48" height="48" rx="8" fill="#0d1117"/>
+        <!-- Circuit board traces -->
+        <line x1="4"  y1="12" x2="18" y2="12" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="18" y1="12" x2="18" y2="20" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="30" y1="12" x2="44" y2="12" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="30" y1="12" x2="30" y2="20" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="4"  y1="36" x2="18" y2="36" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="18" y1="36" x2="18" y2="28" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="30" y1="36" x2="44" y2="36" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <line x1="30" y1="36" x2="30" y2="28" stroke="#1a4a7a" stroke-width="1.2" opacity="0.8"/>
+        <!-- Circuit nodes -->
+        <circle cx="4"  cy="12" r="1.8" fill="#2a6aaa" opacity="0.9"/>
+        <circle cx="44" cy="12" r="1.8" fill="#2a6aaa" opacity="0.9"/>
+        <circle cx="4"  cy="36" r="1.8" fill="#2a6aaa" opacity="0.9"/>
+        <circle cx="44" cy="36" r="1.8" fill="#2a6aaa" opacity="0.9"/>
+        <!-- Central chip/badge -->
+        <rect x="14" y="16" width="20" height="16" rx="3" fill="#1a2a4a" stroke="#3a6aaa" stroke-width="1.5"/>
+        <!-- RW text -->
+        <text x="24" y="27" font-family="monospace" font-size="9" font-weight="bold"
+              fill="#4a9aff" text-anchor="middle" letter-spacing="-0.5">RW</text>
+        <!-- Wrench overlay - patch indicator -->
+        <g transform="translate(32,30) rotate(-40)">
+            <rect x="-1.5" y="-6" width="3" height="10" rx="1" fill="#ff8c00" opacity="0.9"/>
+            <circle cx="0" cy="-6" r="3" fill="none" stroke="#ff8c00" stroke-width="1.5" opacity="0.9"/>
+        </g>
+        <!-- Accent dots top -->
+        <circle cx="18" cy="12" r="1.5" fill="#4a9aff" opacity="0.7"/>
+        <circle cx="30" cy="12" r="1.5" fill="#4a9aff" opacity="0.7"/>
+        <circle cx="18" cy="36" r="1.5" fill="#4a9aff" opacity="0.7"/>
+        <circle cx="30" cy="36" r="1.5" fill="#4a9aff" opacity="0.7"/>
+    </svg>'''
+    from PyQt6.QtGui import QPixmap, QPainter
+    from PyQt6.QtSvg import QSvgRenderer
+    from PyQt6.QtCore import Qt
+    px = QPixmap(size, size)
+    px.fill(Qt.GlobalColor.transparent)
+    renderer = QSvgRenderer(svg.encode())
+    p = QPainter(px)
+    renderer.render(p)
+    p.end()
+    return QIcon(px)
